@@ -3,7 +3,7 @@
 @reference "./global.css";
 
 /*COMANDA*/
-/*npx @tailwindcss/cli -i ./src/css/sigin.css -o ./public/css/sigin.css --watch*/
+/*  npx @tailwindcss/cli -i ./src/css/login.css -o ./public/css/login.css --watch  */
 .form_Registrar {
   @apply bg-deep-mocha w-[500px] rounded-[24px] flex flex-col items-center gap-4 py-3;
 }
@@ -37,7 +37,7 @@
 }
 
 .juntarPanel_img {
-  @apply flex justify-around items-center gap-4 w-full
+@apply flex flex-col sm:flex-row justify-around items-center gap-4 w-full;
 }
 
 /*SEPARADOR*/
@@ -77,7 +77,7 @@ proporcions dins un contenidor.*/
   @apply w-full h-auto object-cover overflow-hidden;
 }
 
-figure h2 {
+figure h1 {
   @apply relative top-20;
 }
 

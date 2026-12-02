@@ -1,4 +1,12 @@
-const MISSATGE = document.getElementById("avis");
+
+const MISSATGE = document.getElementById('avis');          
+const form = document.querySelector('.form_Registrar');    
+form.noValidate = true;                                 
+
+
+const campos = ['nom', 'cognom', 'email', 'pass', 'pass_2'];
+
+
 
 document.querySelectorAll('.desplegable').forEach((d) => {
   const boton = d.querySelector('button');
@@ -7,36 +15,41 @@ document.querySelectorAll('.desplegable').forEach((d) => {
   d.addEventListener('focusin', () => set(true));
   d.addEventListener('mouseenter', () => set(true));
   d.addEventListener('focusout', (e) => {
+
     if (!d.contains(e.relatedTarget)) set(false);
   });
   d.addEventListener('mouseleave', () => set(false));
 });
 
-// ===== ERRORS DEL FORMULARI =====
-const form = document.querySelector('.form_Registrar');
-form.noValidate = true; // el navegador no valida ni bloquea: ho fem nosaltres
-
-// ids dels inputs. El hint de cada un és id + 'Hint' (nomHint, cognomHint...)
-const campos = ['email', 'pass',"pass_2","nom","cognom"];
 
 
 function missatgeError(input) {
-  if (input.value.trim() === '') return 'Aquest camp és obligatori';
-const FORMAT = /^[a-zA-Z0-9]{3,}@[a-z]{3,}\.[a-z]{3,}$/
+  if (input.value.trim() === '') {
+    return 'Aquest camp és obligatori';
+  }
+
+  const FORMAT = /^[a-zA-Z0-9]{3,}@[a-z]{3,}\.[a-z]{3,}$/;
   if (input.id === 'email' && !FORMAT.test(input.value)) {
     return 'Format incorrecte, exemple: nom@correu.com';
   }
 
-  return '';
+  if (input.id === 'pass_2') {
+    const pass = document.getElementById('pass');
+    if (input.value !== pass.value) {
+      return 'Les contrasenyes no coincideixen';
+    }
+  }
+
+  return ''; // sin errores
 }
+
 
 
 function mostrarError(input, hint, msg) {
   hint.textContent = msg;
   hint.classList.add('visible');
-  input.setAttribute('aria-invalid', 'true');
+  input.setAttribute('aria-invalid', 'true');   // avisa al lector de pantalla
 }
-
 
 function ocultarError(input, hint) {
   hint.textContent = '';
@@ -46,7 +59,7 @@ function ocultarError(input, hint) {
 
 
 form.addEventListener('submit', (e) => {
-  let primerError = null; // el primer input amb error, per posar-hi el focus
+  let primerError = null;  // primer input con error (para ponerle el foco)
   let totalErrors = 0;
 
   campos.forEach((id) => {
@@ -64,17 +77,24 @@ form.addEventListener('submit', (e) => {
   });
 
   if (primerError) {
-    e.preventDefault(); // AQUÍ bloqueges l'enviament
-    MISSATGE.textContent = '';
+    e.preventDefault();
     MISSATGE.textContent = `Hi ha ${totalErrors} errors al formulari`;
     primerError.focus();
   }
 });
 
+
 campos.forEach((id) => {
   const input = document.getElementById(id);
   const hint = document.getElementById(id + 'Hint');
+
   input.addEventListener('input', () => {
     if (!missatgeError(input)) ocultarError(input, hint);
   });
+});
+
+document.getElementById('pass').addEventListener('input', () => {
+  const pass2 = document.getElementById('pass_2');
+  const hint2 = document.getElementById('pass_2Hint');
+  if (pass2.value && !missatgeError(pass2)) ocultarError(pass2, hint2);
 });

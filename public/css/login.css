@@ -168,11 +168,9 @@
     white-space: nowrap;
     border-width: 0;
   }
-  .h-full {
-    height: 100%;
-  }
-  .w-full {
-    width: 100%;
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
   }
 }
 .form_Registrar {
@@ -229,9 +227,13 @@
 .juntarPanel_img {
   display: flex;
   width: 100%;
+  flex-direction: column;
   align-items: center;
   justify-content: space-around;
   gap: calc(var(--spacing, 0.25rem) * 4);
+  @media (width >= 40rem) {
+    flex-direction: row;
+  }
 }
 .separador {
   display: flex;
@@ -281,7 +283,7 @@
   overflow: hidden;
   object-fit: cover;
 }
-figure h2 {
+figure h1 {
   position: relative;
   top: calc(var(--spacing, 0.25rem) * 20);
 }
@@ -291,6 +293,11 @@ figure h2 {
 }
 .hint.visible {
   display: block;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
 }
 @property --tw-duration {
   syntax: "*";
@@ -372,6 +379,7 @@ figure h2 {
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-outline-style: solid;
       --tw-duration: initial;
       --tw-ease: initial;
       --tw-shadow: 0 0 #0000;

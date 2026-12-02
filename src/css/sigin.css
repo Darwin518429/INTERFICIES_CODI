@@ -79,7 +79,7 @@ proporcions dins un contenidor.*/
   @apply w-full h-auto object-cover overflow-hidden;
 }
 
-figure h2 {
+figure h1 {
   @apply relative top-30;
 }
 

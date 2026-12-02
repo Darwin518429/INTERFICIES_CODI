@@ -83,6 +83,10 @@ Pixels ÷ 16 =  X rem*/
   @apply text-[2.25rem]
 }
 
+.header .logo{
+    @apply text-[2.25rem]
+}
+
 .header nav {
   @apply text-lg;
 }
