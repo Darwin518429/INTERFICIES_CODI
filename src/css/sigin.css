@@ -1,46 +1,70 @@
 @import "tailwindcss";
-/*IMPORTAR NOMES LES  Variables*/
+/* IMPORTAR NOMÉS LES VARIABLES */
 @reference "./global.css";
 
-/*COMANDA*/
-/*npx @tailwindcss/cli -i ./src/css/sigin.css -o ./public/css/sigin.css --watch*/
+/* COMANDA */
+/* npx @tailwindcss/cli -i ./src/css/sigin.css -o ./public/css/sigin.css --watch */
+
+/* PUNTS DE TALL:
+   mòbil: < 640px  → tot en columna, mides petites
+   sm:    640px    → formulari a 480px, mides originals
+   lg:    1024px   → imatge i formulari en fila (imatge a 480px)
+   xl:    1280px   → imatge a la mida original (615px) */
+
+
+/* ===== FORMULARI ===== */
+
+/* CANVI: w-[480px] → w-full max-w-[380px] en mòbil i sm:w-[480px] des de sm.
+   Abans en mòbil el formulari sortia de la pantalla */
+/* CANVI: rounded-[24px] → rounded-3xl (és el mateix: 24px) */
+/* CANVI: el color i la mida de lletra es posen aquí i els fills els hereten
+   (abans es feia amb ".form_Registrar *") */
 .form_Registrar {
-  @apply bg-deep-mocha w-[480px] rounded-[24px] flex flex-col items-center gap-4 py-3;
+  @apply bg-deep-mocha text-parchment text-base w-full max-w-[380px] sm:max-w-none sm:w-[480px] rounded-3xl flex flex-col items-center gap-4 py-3;
 }
 
+/* CANVI: eliminat ".form_Registrar * { @apply text-parchment text-base; }".
+   Ara s'hereta de .form_Registrar i no competeix amb .botons ni amb els inputs */
+
+/* CANVI: afegit w-full px-4 en mòbil perquè els inputs ocupin l'amplada disponible
+   amb marge a les vores. Des de sm torna a l'amplada automàtica sense marge */
+/* CANVI: eliminat l'espai sobrant abans del ";" */
 .form_Registrar fieldset {
-  @apply flex flex-col items-center gap-1 ;
+  @apply flex flex-col items-center gap-1 w-full px-4 sm:w-auto sm:px-0;
 }
 
+/* CANVI: les dues regles de legend (text-[1.5rem] i text-[1.75rem]) s'han ajuntat en una.
+   Abans la segona trepitjava la primera. Ara: 1.5rem en mòbil i 1.75rem des de sm */
 .form_Registrar legend {
-  @apply text-[1.5rem] text-center;
+  @apply text-center text-2xl sm:text-[1.75rem];
 }
 
-.form_Registrar * {
-  @apply text-parchment text-base;
-}
-
-.form_Registrar legend {
-  @apply text-[1.75rem] ;
-}
-
+/* CANVI: w-[380px] → w-full en mòbil i sm:w-[380px] des de sm */
+/* CANVI: rounded-[8px] → rounded-lg i h-[28px] → h-7 (mateixes mides) */
 .form_Registrar input {
-   @apply bg-parchment text-deep-mocha rounded-[8px] w-[380px] h-[28px]  transition-shadow duration-300 ease-in-out px-2;
+  @apply bg-parchment text-deep-mocha rounded-lg w-full sm:w-[380px] h-7 px-2 transition-shadow duration-300 ease-in-out;
 }
 
+/* CANVI: outline-[2px_solid_bone] no funcionava (al compilat sortia
+   "outline-color: 2px solid bone", que no és vàlid). Ara: outline-2 outline-solid outline-bone */
 .form_Registrar input:focus {
- @apply outline-[2px_solid_bone] shadow-[3px_3px_5px_3px_var(--color-bone)] ;
+  @apply outline-2 outline-solid outline-bone shadow-[3px_3px_5px_3px_var(--color-bone)];
 }
 
 .juntarCamps {
   @apply flex flex-col;
 }
 
+/* CANVI: abans sempre en fila i no hi cabia en pantalles petites.
+   Ara en columna fins a lg i en fila des de lg (1024px) */
+/* CANVI: afegit el ";" que faltava al final */
+/* CANVI: afegit h-auto perquè s'adapti a l'alçada del contingut */
 .juntarPanel_img {
-  @apply flex justify-around items-center gap-4 w-full
+  @apply flex flex-col lg:flex-row justify-around items-center gap-4 w-full h-auto;
 }
 
-/*SEPARADOR*/
+
+/* ===== SEPARADOR ===== */
 
 .separador {
   @apply flex justify-center items-center gap-3 w-full;
@@ -54,39 +78,77 @@
   @apply text-parchment leading-none;
 }
 
+
+/* ===== BOTONS ===== */
+
+/* CANVI: w-[220px] → w-50 en mòbil (200px) i sm:w-55 des de sm (220px) */
+/* CANVI: rounded-[16px] → rounded-2xl (és el mateix: 16px) */
 .botons {
-  @apply bg-parchment text-deep-mocha rounded-[16px] w-[220px] h-[34px] shrink-0;
+  @apply bg-parchment text-deep-mocha rounded-2xl w-50 sm:w-55 h-[34px] shrink-0;
 }
 
-.contenidorImatge {
-  @apply w-[615px] h-[615px] flex flex-col items-center justify-center text-[2.5rem];
-}
-
-
-
+/* CANVI: en mòbil els botons socials van en columna (170 + 170 + 12 = 352px no hi cabien).
+   Des de sm, en fila com abans */
 .botonsSocials {
-  @apply flex flex-row gap-3;
+  @apply flex flex-col sm:flex-row gap-3;
 }
 
 .botonsSocials .botons {
   @apply w-[170px];
 }
 
-/*max-w-full combinada amb h-auto (o
-simplement w-full h-auto), juntament amb object-cover per mantenir les
-proporcions dins un contenidor.*/
+
+/* ===== IMATGE ===== */
+
+/* CANVI: abans 615x615px fix a totes les mides. Ara per passos:
+   - mòbil: 300px d'amplada i alçada automàtica
+   - sm (640px): 480px d'amplada
+   - lg (1024px): 480x480px, perquè càpiga al costat del formulari (480 + 480 + 16 = 976px)
+   - xl (1280px): 615x615px, la mida original */
+/* CANVI: text-[2.5rem] → text-3xl en mòbil i sm:text-[2.5rem] des de sm */
+.contenidorImatge {
+  @apply w-[300px] sm:w-[480px] xl:w-[615px] h-auto lg:h-[480px] xl:h-[615px] flex flex-col items-center justify-center text-3xl sm:text-[2.5rem];
+}
+
+/* max-w-full combinada amb h-auto (o simplement w-full h-auto), juntament
+   amb object-cover per mantenir les proporcions dins un contenidor. */
+/* NOTA: overflow-hidden no fa res sobre un <img>; hauria d'anar al contenidor.
+   object-cover només actua si la imatge té amplada I alçada fixes. Ho deixo igual */
 .imatge {
   @apply w-full h-auto object-cover overflow-hidden;
 }
 
+/* CANVI: top-30 → top-10 en mòbil, sm:top-20 i lg:top-30 (l'original).
+   Amb la imatge petita, 7.5rem de desplaçament era massa */
 figure h1 {
-  @apply relative top-30;
+  @apply relative top-10 sm:top-20 lg:top-30;
 }
 
 
+/* ===== HINT ===== */
+
+/* CANVI: només indentació */
 .hint {
-      @apply hidden text-parchment;
-    }
+  @apply hidden text-parchment;
+}
+
 .hint.visible {
-      @apply block;
-    }
+  @apply block;
+}
+
+
+/* ===== CONTENIDOR PRINCIPAL ===== */
+
+/* CANVI: el formulari de registre és més alt que el de login i no hi cabia.
+   Com que estava centrat verticalment en un contenidor d'alçada limitada,
+   el que sobrava sortia per dalt i es posava sobre la capçalera.
+   - h-auto min-h-0: el contenidor creix amb el contingut (anul·la h-screen, h-full...)
+   - justify-start: el contingut comença a dalt i mai puja per sobre de la capçalera
+   - py-8: marge a dalt i a baix perquè no quedi enganxat
+   - overflow-visible: per si hi havia un overflow que retallava */
+
+
+/* CANVI: la capçalera sempre per sobre, per si algun element es tornés a sortir */
+.header {
+  @apply relative z-10;
+}

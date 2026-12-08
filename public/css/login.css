@@ -175,35 +175,43 @@
 }
 .form_Registrar {
   display: flex;
-  width: 500px;
+  width: 100%;
+  max-width: 380px;
   flex-direction: column;
   align-items: center;
   gap: calc(var(--spacing, 0.25rem) * 4);
-  border-radius: 24px;
+  border-radius: var(--radius-3xl, 1.5rem);
   background-color: var(--color-deep-mocha, #4A3B32);
   padding-block: calc(var(--spacing, 0.25rem) * 3);
+  color: var(--color-parchment, #F4F0EB);
+  @media (width >= 40rem) {
+    width: 500px;
+  }
+  @media (width >= 40rem) {
+    max-width: none;
+  }
 }
 .form_Registrar fieldset {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: calc(var(--spacing, 0.25rem) * 4);
-  padding-inline: calc(var(--spacing, 0.25rem) * 4);
+  @media (width >= 40rem) {
+    padding-inline: calc(var(--spacing, 0.25rem) * 4);
+  }
 }
 .form_Registrar legend {
   text-align: center;
-  font-size: 1.5rem;
-}
-.form_Registrar * {
-  color: var(--color-parchment, #F4F0EB);
-}
-.form_Registrar legend {
-  font-size: 1.75rem;
+  font-size: var(--text-2xl, 1.5rem);
+  line-height: var(--tw-leading, var(--text-2xl--line-height, calc(2 / 1.5)));
+  @media (width >= 40rem) {
+    font-size: 1.75rem;
+  }
 }
 .form_Registrar input {
-  height: 28px;
-  width: 380px;
-  border-radius: 8px;
+  height: calc(var(--spacing, 0.25rem) * 7);
+  width: 100%;
+  border-radius: var(--radius-lg, 0.5rem);
   background-color: var(--color-parchment, #F4F0EB);
   padding-inline: calc(var(--spacing, 0.25rem) * 2);
   color: var(--color-deep-mocha, #4A3B32);
@@ -214,11 +222,18 @@
   transition-duration: 300ms;
   --tw-ease: var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
   transition-timing-function: var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
+  @media (width >= 40rem) {
+    width: 380px;
+  }
 }
 .form_Registrar input:focus {
   --tw-shadow: 3px 3px 5px 3px var(--tw-shadow-color, var(--color-bone));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  outline-color: 2px solid bone;
+  outline-style: var(--tw-outline-style);
+  outline-width: 2px;
+  outline-color: var(--color-bone, #E3DAC9);
+  --tw-outline-style: solid;
+  outline-style: solid;
 }
 .juntarCamps {
   display: flex;
@@ -231,7 +246,7 @@
   align-items: center;
   justify-content: space-around;
   gap: calc(var(--spacing, 0.25rem) * 4);
-  @media (width >= 40rem) {
+  @media (width >= 64rem) {
     flex-direction: row;
   }
 }
@@ -254,20 +269,14 @@
 }
 .botons {
   height: 34px;
-  width: 220px;
+  width: calc(var(--spacing, 0.25rem) * 50);
   flex-shrink: 0;
-  border-radius: 16px;
+  border-radius: var(--radius-2xl, 1rem);
   background-color: var(--color-parchment, #F4F0EB);
   color: var(--color-deep-mocha, #4A3B32);
-}
-.contenidorImatge {
-  display: flex;
-  height: 615px;
-  width: 615px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
+  @media (width >= 40rem) {
+    width: calc(var(--spacing, 0.25rem) * 55);
+  }
 }
 .botonsSocials {
   display: flex;
@@ -277,6 +286,34 @@
 .botonsSocials .botons {
   width: 170px;
 }
+.contenidorImatge {
+  display: flex;
+  height: auto;
+  width: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-3xl, 1.875rem);
+  line-height: var(--tw-leading, var(--text-3xl--line-height, calc(2.25 / 1.875)));
+  @media (width >= 40rem) {
+    width: 500px;
+  }
+  @media (width >= 40rem) {
+    font-size: 2.5rem;
+  }
+  @media (width >= 64rem) {
+    height: 480px;
+  }
+  @media (width >= 64rem) {
+    width: 480px;
+  }
+  @media (width >= 80rem) {
+    height: 615px;
+  }
+  @media (width >= 80rem) {
+    width: 615px;
+  }
+}
 .imatge {
   height: auto;
   width: 100%;
@@ -285,7 +322,15 @@
 }
 figure h1 {
   position: relative;
-  top: calc(var(--spacing, 0.25rem) * 20);
+  font-size: var(--text-xl, 1.25rem);
+  line-height: var(--tw-leading, var(--text-xl--line-height, calc(1.75 / 1.25)));
+  @media (width >= 40rem) {
+    top: calc(var(--spacing, 0.25rem) * 20);
+  }
+  @media (width >= 40rem) {
+    font-size: var(--text-5xl, 3rem);
+    line-height: var(--tw-leading, var(--text-5xl--line-height, 1));
+  }
 }
 .hint {
   display: none;

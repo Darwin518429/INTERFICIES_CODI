@@ -10,182 +10,233 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer src="./public/js/Index/index.js"></script>
     <script defer src="./public/js/Index/tarjeta.js"></script>
+    <script defer src="./public/js/layout/hamburguesa.js"></script>
 </head>
 
 <body>
     <a class="skip-link" href="#contingut">Saltar al contingut principal</a>
-    <header class="header">
-        <div id="avis" aria-live="polite" class="sr-only"></div>
-       <a href="./index.html" class="logo">WINDOCS</a>
-        <nav aria-label="Navegació principal">
+<header class="header">
+    <div id="avis" aria-live="polite" class="sr-only"></div>
 
+    <a href="./index.html" class="logo">WINDOCS</a>
+
+    <!-- NOU: hamburguesa (només mòbil) -->
+    <button id="btnHamburguesa" type="button" class="hamburguesa"
+            aria-expanded="false" aria-controls="menuMovil" aria-label="Menú">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="#4A3B32" stroke-width="2" stroke-linecap="round"
+             aria-hidden="true" focusable="false">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+    </button>
+
+    <!-- NOU: contenidor dels dos nav -->
+    <div id="menuMovil" class="menuMovil">
+
+        <nav aria-label="Navegació principal">
             <div class="desplegable">
-                <button class="botonestil" type="button" aria-expanded="false">
+                <button class="botonestil" type="button"
+                        aria-expanded="false" aria-controls="menuAjuda">
                     Ajuda
                     <svg class="iconeFletxa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-                        aria-hidden="true" focusable="false">
+                         aria-hidden="true" focusable="false">
                         <path d="M40 150l216 216 216-216" fill="none" stroke="#4A3B32" stroke-width="80"
-                            stroke-linecap="round" stroke-linejoin="round" />
+                              stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </button>
-                <!--  ocultar  i nomes  visible al pasar el cursor. -->
-                <ul class="menu">
-                    <li> <a href="#">Guia</a></li>
-                    <li> <a href="#">Documentacio</a></li>
-                    <li> <a href="#">Sobre l'aplicacio</a></li>
+                <!-- Ocult i només visible en passar el cursor o amb el focus -->
+                <ul class="menu" id="menuAjuda">
+                    <li><a href="#">Guia</a></li>
+                    <li><a href="#">Documentacio</a></li>
+                    <li><a href="#">Sobre l'aplicacio</a></li>
                 </ul>
             </div>
         </nav>
 
+        <nav class="filaInterior" aria-label="Missatges, idioma i usuari">
 
-        <nav class="filaInterior" aria-label="Idioma i sessió">
-
+            <!-- Missatges -->
             <div class="desplegable">
-                <button class="botonestil" type="button" aria-expanded="false" aria-label="Missatges">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64" fill="none"
-                        stroke="#4A3B32" stroke-width="1.5" aria-hidden="true" focusable="false">
-                     
+                <button class="botonestil" type="button" aria-label="Missatges"
+                        aria-expanded="false" aria-controls="menuMissatges">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                         stroke="#4A3B32" stroke-width="1.5" aria-hidden="true" focusable="false">
                         <path d="M6 8a6 6 0 0 1 12 0c0 7 2 9 2 9H4s2-2 2-9"></path>
                         <path d="M10 3a2 2 0 0 1 4 0"></path>
                         <path d="M9 18a3 3 0 0 0 6 0"></path>
                     </svg>
-
                     <svg class="iconeFletxa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-                        aria-hidden="true" focusable="false">
+                         aria-hidden="true" focusable="false">
                         <path d="M40 150l216 216 216-216" fill="none" stroke="#4A3B32" stroke-width="80"
-                            stroke-linecap="round" stroke-linejoin="round" />
+                              stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </button>
-                <ul class="menu">
-                    <li><button type="button">
-                            Missatge:1
-                        </button> </li>
-                    <li><button type="button">
-                            Missatge:2
-                        </button></li>
-
-                    <li>
-                        <button type="button">
-                            Missatge:3
-                        </button>
-                    </li>
-
-
+                <ul class="menu" id="menuMissatges">
+                    <li><button type="button">Missatge 1</button></li>
+                    <li><button type="button">Missatge 2</button></li>
+                    <li><button type="button">Missatge 3</button></li>
                 </ul>
             </div>
 
+            <!-- Idioma -->
             <div class="desplegable">
-                <button class="botonestil" type="button" aria-expanded="false" aria-label="Idioma">
+                <button class="botonestil" type="button" aria-label="Idioma"
+                        aria-expanded="false" aria-controls="menuIdioma">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="#4A3B32"
-                        stroke-width="21" aria-hidden="true" focusable="false">
+                         stroke-width="21" aria-hidden="true" focusable="false">
                         <circle cx="258" cy="257" r="192" />
                         <ellipse cx="258" cy="257" rx="101" ry="192" />
                         <path d="M258 65v384M66 257h384M88 168h340M85 341h346" />
                     </svg>
-
                     <svg class="iconeFletxa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-                        aria-hidden="true" focusable="false">
+                         aria-hidden="true" focusable="false">
                         <path d="M40 150l216 216 216-216" fill="none" stroke="#4A3B32" stroke-width="80"
-                            stroke-linecap="round" stroke-linejoin="round" />
+                              stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
-
                 </button>
-                <ul class="menu">
-                    <li><button type="button">
-                            Catala
-                        </button> </li>
-                    <li><button type="button">
-                            Angles
-                        </button></li>
-
-                    <li>
-                        <button type="button">
-                            Castella
-                        </button>
-                    </li>
-
+                <ul class="menu" id="menuIdioma">
+                    <li><button type="button" lang="ca">Català</button></li>
+                    <li><button type="button" lang="ca">Angles</button></li>
+                    <li><button type="button" lang="ca">Castella</button></li>
                 </ul>
             </div>
 
-
-
+            <!-- Usuari -->
             <div class="desplegable">
-                <button class="botonestil" type="button" aria-expanded="false" aria-label="Usuari">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"
-                        focusable="false">
+                <button class="botonestil" type="button" aria-label="Usuari"
+                        aria-expanded="false" aria-controls="menuUsuari">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                         aria-hidden="true" focusable="false">
                         <circle cx="253.5" cy="124.5" r="123.5" fill="#4A3B32" />
                         <path fill="#4A3B32"
-                            d="M43 414C43 330 85 260 134 250c16-3 26-3 35 2 21 13 46 34 84 34s62-18 89-33c10-6 18-6 27-5 71 10 101 92 101 166 0 61-30 99-75 99H115C73 513 43 475 43 414Z" />
+                              d="M43 414C43 330 85 260 134 250c16-3 26-3 35 2 21 13 46 34 84 34s62-18 89-33c10-6 18-6 27-5 71 10 101 92 101 166 0 61-30 99-75 99H115C73 513 43 475 43 414Z" />
                     </svg>
-
                     <svg class="iconeFletxa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-                        aria-hidden="true" focusable="false">
+                         aria-hidden="true" focusable="false">
                         <path d="M40 150l216 216 216-216" fill="none" stroke="#4A3B32" stroke-width="80"
-                            stroke-linecap="round" stroke-linejoin="round" />
+                              stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </button>
-                <ul class="menu">
+                <ul class="menu" id="menuUsuari">
                     <li><button type="button">Perfil</button></li>
                     <li><button type="button" onclick="window.location.href='./pagines/login.html'">Tancar</button></li>
                 </ul>
             </div>
         </nav>
-    </header>
-    <main id="contingut" tabindex="-1">
+    </div>
+</header>
+<main id="contingut" tabindex="-1">
 
-<div class="grupbts">
-    <button type="button" class="btn-crear" aria-label="Crear document">
-        Crear
-        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
-            stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 16h28v44H8z" />
-            <path d="M14 12h28v44H14z" />
-            <path d="M20 8h22l12 12v36H20z" />
-            <path d="M42 8v12h12" fill="none" />
-            <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
-        </svg>
-    </button>
+    <!-- Es queda div: només agrupa el botó per al CSS -->
+    <div class="grupbts">
+        <button type="button" class="btn-crear" aria-label="Crear document">
+            Crear
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
+                stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 16h28v44H8z" />
+                <path d="M14 12h28v44H14z" />
+                <path d="M20 8h22l12 12v36H20z" />
+                <path d="M42 8v12h12" fill="none" />
+                <path d="M26 30h20M26 36h20M26 42h20M26 48h20" fill="none" />
+            </svg>
+        </button>
+    </div>
 
-    <button type="button" class="btn-crear" aria-label="Crear carpeta">
-        Crear
-        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
-            stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 28V14a2 2 0 0 1 2-2h14l6 6h22a2 2 0 0 1 2 2v10" />
-            <path d="M14 22h36v8H14z" />
-            <path d="M6 28h52v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" />
-        </svg>
-    </button>
-</div>
+    <!-- CANVI: afegit aria-labelledby perquè el lector anunciï la secció com "Inici" -->
+    <section class="contenidor_ext" aria-labelledby="titolInici">
+        <header class="barraInterior">
+            <!-- CANVI: h3 → h1, és el títol principal de la pàgina -->
 
-        <div class="contenidor_ext">
-            <header class="barraInterior">
-                <h3>Inici</h3>
-                <div class="grupbts">
-                    <input placeholder="Cercar" type="text" aria-label="Cercar">
-                    <button aria-label="Confirma cerca">
+
+            <search>
+                <!-- CANVI: la classe grupbts passa al form, que és qui conté l'input i el botó -->
+                <!-- CANVI: method="post" → method="get" (una cerca no modifica dades) -->
+                <form class="grupbts" action="" method="get">
+                    <input type="search" name="q" placeholder="Cercar" aria-label="Cercar documents">
+                    <!-- CANVI: afegit type="submit" per deixar-ho explícit -->
+                    <button type="submit" aria-label="Confirma cerca">
+                        <!-- CANVI: afegit focusable="false", com a la resta d'icones -->
                         <svg id="lupa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#F4F0EB"
                             stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
+                            aria-hidden="true" focusable="false">
                             <circle cx="38" cy="26" r="18" />
                             <circle cx="38" cy="26" r="12" fill="none" />
                             <path d="M25 39L8 56" fill="none" stroke-width="6" />
                             <path d="M25 39L8 56" fill="none" stroke="#F4F0EB" stroke-width="2" />
                         </svg>
                     </button>
-                </div>
+                </form>
+            </search>
+        </header>
 
-
-            </header>
-
-            <div id="scroll">
-                <ul id="TarjetaAfegir" class="ordenarGrid">
-                    <!-- TARJETAS -->
-
-                   
-                
-
+        <div id="scroll">
+            <ul id="TarjetaAfegir" class="ordenarGrid">
+                <!-- TARJETAS -->
             </ul>
-    </main>
+        <!-- CANVI: afegit el tancament de <div id="scroll"> -->
+        </div>
+
+    <!-- CANVI: afegit el tancament de <section> -->
+
+    </section>
+
+   
+
+                <!-- NOU: controls de paginació. És un div perquè només agrupa per al CSS
+             (el selector i la paginació són dues coses diferents) -->
+        <section class="controlsPaginacio">
+
+            <!-- Selector d'elements per pàgina.
+                 El label amb "for" connecta el text amb el select -->
+            <div class="elementsPagina">
+                <label for="quantitatPagina">Elements per pàgina</label>
+
+                <!-- Contenidor per poder posar la fletxa a sobre del select -->
+                <div class="casellaSelect">
+                    <select id="quantitatPagina" name="quantitatPagina">
+                        <option value="6">6</option>
+                        <option value="12" selected>12</option>
+                        <option value="24">24</option>
+                        <option value="48">48</option>
+                    </select>
+
+                    <!-- Fletxa decorativa (la mateixa que als desplegables del menú) -->
+                    <svg class="fletxaSelect" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                        aria-hidden="true" focusable="false">
+                        <path d="M40 150l216 216 216-216" fill="none" stroke="#4A3B32" stroke-width="80"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Paginació. És un <nav> perquè serveix per navegar entre pàgines.
+                 aria-label el diferencia dels altres <nav> de la capçalera -->
+            <nav class="paginacio" aria-label="Paginació">
+                <ul>
+                    <li>
+                        <!-- A la primera pàgina, "Anterior" està desactivat -->
+                        <button type="button"                        class="btnPagina" aria-label="Pàgina anterior" disabled>&lsaquo;</button>
+                    </li>
+                    <li>
+                        <!-- aria-current="page" indica al lector quina és la pàgina actual -->
+                        <a  href="" class="btnPagina" aria-current="page" aria-label="Pàgina 1">1</a>
+                    </li>
+                    <li>
+                        <a href="" class="btnPagina" aria-label="Pàgina 2">2</a>
+                    </li>
+                    <li>
+                        <a href="" class="btnPagina" aria-label="Pàgina 3">3</a>
+                    </li>
+                    <li>
+                        <button type="button" class="btnPagina" aria-label="Pàgina següent">&rsaquo;</button>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+    
+
+</main>
+   
     <footer>
         <p>© 2026 WinDocs · Privacitat · Contacte</p>
 

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta d'usuari</title>
+    <link href="../public/css/global.css" rel="stylesheet">
+    <link href="../public/css/sigin.css" rel="stylesheet">
+    <!-- CANVI: eliminat <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">.
+         Ja compiles el CSS amb el --watch; aquest script tornava a generar Tailwind
+         al navegador i podia trepitjar els teus estils -->
+    <script defer src="../public/js/sigin/sigin.js"></script>
+    <script defer src="../public/js/layout/hamburguesa.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#contingut">Saltar al contingut principal</a>
+
+    <header class="header">
+        <!-- Missatges per canvis de estat: el lector els llegirà -->
+        <div id="avis" aria-live="polite" class="sr-only"></div>
+
+        <a href="./signIn.html" class="logo">WINDOCS</a>
+
+        <!-- Hamburguesa (només mòbil) -->
+        <button id="btnHamburguesa" type="button" class="hamburguesa" aria-expanded="false"
+            aria-controls="menuMovil" aria-label="Menú">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#4A3B32"
+                stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+        </button>
+
+        <!-- Contenidor dels dos nav -->
+        <div id="menuMovil" class="menuMovil">
+
+            <nav aria-label="Navegació principal">
+                <div class="desplegable">
+                    <button class="botonestil" type="button" aria-expanded="false" aria-controls="menuAjuda">
+                        Ajuda
+                        <svg class="iconeFletxa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                            aria-hidden="true" focusable="false">
+                            <path d="M40 150l216 216 216-216" fill="none" stroke="#4A3B32" stroke-width="80"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- Ocult i només visible en passar el cursor o amb el focus -->
+                    <ul class="menu" id="menuAjuda">
+                        <li><a href="#">Guia</a></li>
+                        <li><a href="#">Documentacio</a></li>
+                        <li><a href="#">Sobre l'aplicacio</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <nav class="filaInterior" aria-label="Idioma i sessió">
+                <div class="desplegable">
+                    <button class="botonestil" type="button" aria-label="Idioma" aria-expanded="false"
+                        aria-controls="menuIdioma">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="#4A3B32"
+                            stroke-width="21" aria-hidden="true" focusable="false">
+                            <circle cx="258" cy="257" r="192" />
+                            <ellipse cx="258" cy="257" rx="101" ry="192" />
+                            <path d="M258 65v384M66 257h384M88 168h340M85 341h346" />
+                        </svg>
+                        <svg class="iconeFletxa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                            aria-hidden="true" focusable="false">
+                            <path d="M40 150l216 216 216-216" fill="none" stroke="#4A3B32" stroke-width="80"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <ul class="menu" id="menuIdioma">
+                        <li><button type="button" lang="ca">Català</button></li>
+                        <li><button type="button" lang="ca">Angles</button></li>
+                        <li><button type="button" lang="ca">Castella</button></li>
+                    </ul>
+                </div>
+
+                <a class="login" href="./logIn.html">Inicia sessió</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CANVI: <main> i <footer> ara són fills directes del <body>, fora del header.
+         Així la graella del body (capçalera / contingut / peu) funciona bé -->
+    <main id="contingut" tabindex="-1">
+        <div class="juntarPanel_img">
+            <form class="form_Registrar" action="../index.html">
+                <fieldset>
+                    <legend>REGISTRAR</legend>
+                    <div class="juntarCamps">
+                        <label for="nom">Nom</label>
+                        <!-- CANVI: tret el "/>" final perquè tots els inputs siguin iguals -->
+                        <input id="nom" type="text" aria-describedby="nomHint">
+                        <p class="hint" id="nomHint"></p>
+                    </div>
+                    <div class="juntarCamps">
+                        <label for="cognom">Cognom</label>
+                        <input id="cognom" type="text" aria-describedby="cognomHint">
+                        <p class="hint" id="cognomHint"></p>
+                    </div>
+                    <div class="juntarCamps">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" aria-describedby="emailHint">
+                        <p class="hint" id="emailHint"></p>
+                    </div>
+                    <div class="juntarCamps">
+                        <label for="pass">Contrasenya</label>
+                        <input id="pass" type="password" aria-describedby="passHint">
+                        <p class="hint" id="passHint"></p>
+                    </div>
+                    <div class="juntarCamps">
+                        <label for="pass_2">Repetir contrasenya</label>
+                        <input id="pass_2" type="password" aria-describedby="pass_2Hint">
+                        <p class="hint" id="pass_2Hint"></p>
+                    </div>
+                </fieldset>
+
+                <button class="botons" type="submit">Registrar</button>
+
+                <div class="separador">
+                    <span></span>
+                    <p>O AMB</p>
+                    <span></span>
+                </div>
+
+                <div class="botonsSocials">
+                    <button class="botons" type="button">Google</button>
+                    <button class="botons" type="button">Git hub</button>
+                </div>
+            </form>
+
+            <figure class="contenidorImatge">
+                <h1 class="titolImatge">Comença a crear <br> els teus apunts</h1>
+
+                <picture>
+                    <!-- ATRIBUT PER CONTROLAR LA MIDA: media="(max-width:480px)" -->
+                    <source srcset="../public/img/signin/Llapis.png">
+                    <!-- IMATGE PRINCIPAL GRAN -->
+                    <img class="imatge" src="../public/img/signin/Llapis.webp" alt="IMATGE LLAPIS I PAPER">
+                </picture>
+            </figure>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 WinDocs · Privacitat · Contacte</p>
+    </footer>
+</body>
+
+</html>

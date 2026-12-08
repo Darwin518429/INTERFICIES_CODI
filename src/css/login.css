@@ -1,46 +1,59 @@
 @import "tailwindcss";
-/*IMPORTAR NOMES LES  Variables*/
+/* IMPORTAR NOMÉS LES VARIABLES */
 @reference "./global.css";
 
-/*COMANDA*/
-/*  npx @tailwindcss/cli -i ./src/css/login.css -o ./public/css/login.css --watch  */
+/* COMANDA */
+/* npx @tailwindcss/cli -i ./src/css/login.css -o ./public/css/login.css --watch */
+
+
+/* ===== FORMULARI ===== */
+
+/* CANVI: w-[380px] → w-full max-w-[380px]. En mòbils de 360px el formulari sortia de la pantalla */
+/* CANVI: rounded-[24px] → rounded-3xl (és el mateix: 1.5rem = 24px) */
+/* CANVI: text-parchment es posa aquí en lloc d'utilitzar el selector "*" (els fills l'hereten) */
 .form_Registrar {
-  @apply bg-deep-mocha w-[500px] rounded-[24px] flex flex-col items-center gap-4 py-3;
+  @apply bg-deep-mocha text-parchment w-full max-w-[380px] sm:max-w-none sm:w-[500px] rounded-3xl flex flex-col items-center gap-4 py-3;
 }
 
+/* CANVI: eliminat ".form_Registrar * { @apply text-parchment; }"
+   Ara el color s'hereta de .form_Registrar. És més net i no competeix
+   en especificitat amb .botons ni amb els inputs */
+
+/* CANVI: només indentació i espais dobles */
 .form_Registrar fieldset {
-@apply flex flex-col justify-center gap-4 px-4;
+  @apply flex flex-col justify-center gap-4 sm:px-4;
 }
 
+/* CANVI: títol més petit en mòbil (1.5rem) i 1.75rem des de sm */
 .form_Registrar legend {
-  @apply text-[1.5rem] text-center;
+  @apply text-2xl sm:text-[1.75rem] text-center;
 }
 
-.form_Registrar * {
-  @apply text-parchment;
-}
-
-.form_Registrar legend {
-  @apply text-[1.75rem] ;
-}
-
+/* CANVI: eliminat el "px-2" duplicat */
+/* CANVI: rounded-[8px] → rounded-lg i h-[28px] → h-7 (mateixa mida) */
 .form_Registrar input {
-   @apply bg-parchment text-deep-mocha rounded-[8px] w-[380px] h-[28px] px-2 transition-shadow duration-300 ease-in-out px-2;
+  @apply bg-parchment text-deep-mocha rounded-lg w-full sm:w-[380px] h-7 px-2 transition-shadow duration-300 ease-in-out;
 }
 
+/* CANVI: outline-[2px_solid_bone] no és vàlid ("bone" no és un color CSS).
+   Se substitueix per les classes de Tailwind: outline-2 outline-solid outline-bone */
 .form_Registrar input:focus {
- @apply outline-[2px_solid_bone] shadow-[3px_3px_5px_3px_var(--color-bone)] ;
+  @apply outline-2 outline-solid outline-bone shadow-[3px_3px_5px_3px_var(--color-bone)];
 }
 
 .juntarCamps {
   @apply flex flex-col;
 }
 
+/* CANVI: sm:flex-row → lg:flex-row. Amb sm (640px) la imatge i el formulari
+   no cabien l'un al costat de l'altre i la pàgina sortia per un costat */
+/* CANVI: només indentació */
 .juntarPanel_img {
-@apply flex flex-col sm:flex-row justify-around items-center gap-4 w-full;
+  @apply flex flex-col lg:flex-row justify-around items-center gap-4 w-full;
 }
 
-/*SEPARADOR*/
+
+/* ===== SEPARADOR ===== */
 
 .separador {
   @apply flex justify-center items-center gap-3 w-full;
@@ -54,12 +67,12 @@
   @apply text-parchment leading-none;
 }
 
-.botons {
-  @apply bg-parchment text-deep-mocha rounded-[16px] w-[220px] h-[34px] shrink-0;
-}
 
-.contenidorImatge {
-  @apply w-[615px] h-[615px] flex flex-col items-center justify-center text-[2.5rem];
+/* ===== BOTONS ===== */
+
+/* CANVI: rounded-[16px] → rounded-2xl, w-[200px] → w-50, w-[220px] → w-55 (mateixos valors) */
+.botons {
+  @apply bg-parchment text-deep-mocha rounded-2xl w-50 sm:w-55 h-[34px] shrink-0;
 }
 
 .botonsSocials {
@@ -70,21 +83,41 @@
   @apply w-[170px];
 }
 
-/*max-w-full combinada amb h-auto (o
-simplement w-full h-auto), juntament amb object-cover per mantenir les
-proporcions dins un contenidor.*/
+
+/* ===== IMATGE ===== */
+
+/* CANVI: mida per passos segons l'amplada de pantalla:
+   - mòbil: 300px d'amplada i alçada automàtica (abans 615px fix, quedava un buit enorme)
+   - sm (640px): 500px d'amplada
+   - lg (1024px): 480x480px perquè càpiga al costat del formulari (480 + 500 + 16 = 996px)
+   - xl (1280px): 615x615px, la mida original */
+/* CANVI: text-[2.5rem] → text-3xl sm:text-[2.5rem] (més petit en mòbil) */
+.contenidorImatge {
+  @apply w-[300px] sm:w-[500px] lg:w-[480px] xl:w-[615px] h-auto lg:h-[480px] xl:h-[615px] flex flex-col items-center justify-center text-3xl sm:text-[2.5rem];
+}
+
+/* max-w-full combinada amb h-auto (o simplement w-full h-auto), juntament
+   amb object-cover per mantenir les proporcions dins un contenidor. */
+/* NOTA: overflow-hidden no fa res sobre un <img>; hauria d'anar al contenidor.
+   object-cover només actua si la imatge té amplada I alçada fixes (amb h-auto no es nota).
+   Ho deixo igual per no canviar com es veu */
 .imatge {
   @apply w-full h-auto object-cover overflow-hidden;
 }
 
+/* CANVI: només espais sobrants */
 figure h1 {
-  @apply relative top-20;
+  @apply relative sm:top-20 text-xl sm:text-5xl;
 }
 
 
+/* ===== HINT ===== */
+
+/* CANVI: només indentació */
 .hint {
-      @apply hidden text-parchment;
-    }
+  @apply hidden text-parchment;
+}
+
 .hint.visible {
-      @apply block;
-    }
+  @apply block;
+}
